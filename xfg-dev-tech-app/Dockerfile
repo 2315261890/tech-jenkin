@@ -1,5 +1,5 @@
 # 基础镜像 openjdk:8-jre-slim
-FROM openjdk:8-jre-slim
+FROM eclipse-temurin:8-jre
 
 # 作者
 MAINTAINER xiaofuge
