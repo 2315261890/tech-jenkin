@@ -52,7 +52,7 @@ public class Application {
      * http://117.72.37.243:8091/api/test2
      */
     @RequestMapping(value = "/test2", method = RequestMethod.GET)
-    public ResponseBodyEmitter test(HttpServletResponse response) {
+    public ResponseBodyEmitter test2(HttpServletResponse response) {
         response.setContentType("text/event-stream");
         response.setCharacterEncoding("UTF-8");
         response.setHeader("Cache-Control", "no-cache");
