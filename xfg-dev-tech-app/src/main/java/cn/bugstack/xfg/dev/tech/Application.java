@@ -45,4 +45,29 @@ public class Application {
 
         return emitter;
     }
+
+
+        /**
+     * http://localhost:8091/api/test
+     * http://117.72.37.243:8091/api/test2
+     */
+    @RequestMapping(value = "/test2", method = RequestMethod.GET)
+    public ResponseBodyEmitter test(HttpServletResponse response) {
+        response.setContentType("text/event-stream");
+        response.setCharacterEncoding("UTF-8");
+        response.setHeader("Cache-Control", "no-cache");
+
+        ResponseBodyEmitter emitter = new ResponseBodyEmitter();
+
+        String[] words = new String[]{"嗨，cwb。\r\n", "恭喜💐 ", "你的", " Jenkins ", "部", "署", "测", "试", "成", "功", "了啦🌶！","\r\n"};
+        for (String word : words) {
+            try {
+                emitter.send(word);
+                Thread.sleep(250);
+            } catch (IOException | InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return emitter;
+    }
 }
